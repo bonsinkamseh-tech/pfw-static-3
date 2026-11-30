@@ -17,7 +17,7 @@ window.PFW_INVENTORY = {
   living:  [
     { img: "images/living/grey-sofa.jpg", title: "Grey 3-seater sofa", price: "$250", note: "Comfortable, clean fabric", qty: 2 },
     { img: "images/living/coffee-table.jpg", title: "Wood coffee table", price: "$55", note: "Solid top, easy to match", qty: 0 },
-    { img: "images/living/armchair.jpg", title: "Rust armchair", price: "$90", note: "Soft cushioned seat", qty: 3 },
+    { img: "images/living/tv-bench.jpg", title: "Tv Bench 90*26*45 cm", price: "$20", note: "Featuring a rectangular top, a lower shelf and a thick block legs.", qty: 2 },
   ],
   storage: [
     { img: "images/storage/bookcase.jpg", title: "5-shelf bookcase", price: "$75", note: "Plenty of room for books and decor", qty: 1 },
