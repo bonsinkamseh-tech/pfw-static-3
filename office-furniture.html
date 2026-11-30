@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Office Furniture at Prime Furniture Warehouse in Ottawa–Gatineau. See what's in stock.">
+<title>Office Furniture | Prime Furniture Warehouse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main>
+<section class="hero slim"><div class="wrap"><div class="eyebrow">Browse our selection</div><h1>Office Furniture</h1><p>Office chairs, desks and workspace essentials.</p></div></section>
+<section style="padding:44px 0 70px"><div class="wrap">
+  <div class="filters"><a class="chip on" href="?stock=all" data-f="all">All</a><a class="chip" href="?stock=in" data-f="in_stock">In stock</a><a class="chip" href="?stock=out" data-f="out_of_stock">Out of stock</a></div>
+  <div class="grid" id="grid"><div class="empty">Loading…</div></div>
+  <div class="note"><strong>Inventory changes frequently.</strong> Message or call <a href="tel:+16139866800"><strong>613-986-6800</strong></a> to confirm availability and pickup before making a trip.</div>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="inventory.js"></script>
+<script src="site.js"></script>
+<script>loadInventory('office')</script>
+</body></html>
