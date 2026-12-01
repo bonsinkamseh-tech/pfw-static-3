@@ -17,7 +17,7 @@ window.PFW_INVENTORY = {
   living:  [
     { img: "images/living/grey-sofa.jpg", title: "Grey 3-seater sofa", price: "$250", note: "Comfortable, clean fabric", qty: 2 },
     { img: "images/living/coffee-table.jpg", title: "Wood coffee table", price: "$55", note: "Solid top, easy to match", qty: 0 },
-    { img: "images/living/tv-bench.jpg", title: "Tv Bench 90*26*45 cm", price: "$20", note: "Featuring a rectangular top, a lower shelf and a thick block legs.", qty: 2 },
+    { img: "images/living/TV bench.jpg", title: "Tv Bench 90*26*45 cm", price: "$20", note: "Featuring a rectangular top, a lower shelf and a thick block legs.", qty: 2 },
   ],
   storage: [
     { img: "images/storage/bookcase.jpg", title: "5-shelf bookcase", price: "$75", note: "Plenty of room for books and decor", qty: 1 },
@@ -27,7 +27,7 @@ window.PFW_INVENTORY = {
   home:    [
     { img: "images/home/table-lamp.jpg", title: "Table lamp", price: "$18", note: "Warm light, ready to use", qty: 8 },
     { img: "images/home/dining-chair.jpg", title: "Wooden dining chair", price: "$25", note: "Sold individually", qty: 0 },
-    { img: "images/home/floor-mirror.jpg", title: "Standing floor mirror", price: "$40", note: "Full-length", qty: 2 },
+    { img: "images/home/round dining table.jpg",  title: "Knoll Round Counterheight Table", price: "$49.99", note: "42\"W * 42\"D * 29\"H Condition excellent", qty: 4 },
   ]
 };
 window.PFW_SOCIAL = {
