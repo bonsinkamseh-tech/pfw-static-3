@@ -114,7 +114,7 @@ window.PFW_INVENTORY = {
 window.PFW_SOCIAL = {
   facebook:  "https://www.facebook.com/share/1DRAxRFG7t/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/Prime_funiture_warehouse",
-  tiktok:    "https://www.tiktok.com/@Prime.funiture.wa",
+  tiktok:    "https://www.tiktok.com/@prime.funiture.wa",
   linkedin:  "https://www.linkedin.com/company/144188639/admin/dashboard/"
 };
 
