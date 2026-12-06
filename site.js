@@ -34,12 +34,31 @@ const wa = (msg) => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
   if (f) f.innerHTML = `<footer><div class="wrap"><span>© ${new Date().getFullYear()} Prime Furniture Warehouse. All rights reserved.</span>${social ? `<span class="socials">${social}</span>` : ''}<span>Quality Furniture. Exceptional Value. · Ottawa–Gatineau</span></div></footer>`;
 })();
 
+
 function getItems(cat) {
   const raw = (window.PFW_INVENTORY && window.PFW_INVENTORY[cat]) || [];
-  return raw.map((r) => ({ image: r.img, name: r.title, price: r.price, description: r.note, condition: r.condition,
-    qty: (r.qty === undefined || r.qty === '' || r.qty === null) ? null : Math.max(0, parseInt(r.qty, 10) || 0),
-    status: (String(r.stock || '').toLowerCase().startsWith('out') || (r.qty !== undefined && r.qty !== '' && (parseInt(r.qty, 10) || 0) <= 0)) ? 'out_of_stock' : 'in_stock' }));
+
+  return raw.map((r) => ({
+    images: Array.isArray(r.imgs)
+      ? r.imgs
+      : (r.img ? [r.img] : []),
+
+    name: r.title,
+    price: r.price,
+    description: r.note,
+    condition: r.condition,
+
+    qty: (r.qty === undefined || r.qty === '' || r.qty === null)
+      ? null
+      : Math.max(0, parseInt(r.qty, 10) || 0),
+
+    status: (
+      String(r.stock || '').toLowerCase().startsWith('out') ||
+      (r.qty !== undefined && r.qty !== '' && (parseInt(r.qty, 10) || 0) <= 0)
+    ) ? 'out_of_stock' : 'in_stock'
+  }));
 }
+
 
 async function loadInventory(cat) {
   const grid = document.getElementById('grid');
@@ -56,19 +75,74 @@ async function loadInventory(cat) {
     grid.innerHTML = list.map((p) => {
       const out = p.status === 'out_of_stock';
       const msg = out ? `Hi, when will "${p.name}" be back in stock?` : `Hi, I'm interested in "${p.name}". Is it available?`;
-      return `<article class="item ${out ? 'out' : ''}">
-        <div class="item-img">${p.image ? `<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}">` : info.icon}
-          <a class="badge ${out ? 'out' : 'in'}" href="?stock=${out ? 'out' : 'in'}" title="See all ${out ? 'out of stock' : 'in stock'} items">${out ? 'Out of stock' : 'In stock'}</a>
-          ${p.condition ? `<span class="cond">${esc(p.condition)}</span>` : ''}
-        </div>
-        <div class="item-info">
-          <h3>${esc(p.name)}</h3>
-          ${p.price ? `<div class="price">${esc(p.price)}</div>` : ''}
-          ${p.qty !== null && !out ? `<div class="qty ${p.qty <= 2 ? 'low' : ''}">${p.qty <= 2 ? 'Only ' + p.qty + ' left' : p.qty + ' available'}</div>` : ''}
-          ${p.description ? `<p>${esc(p.description)}</p>` : ''}
-          <div class="spacer"></div>
-          <a class="btn ${out ? 'ghost' : ''}" href="${wa(msg)}">${out ? 'Ask about restock' : 'Ask on WhatsApp'}</a>
-        </div></article>`;
+      
+        
+return `<article class="item ${out ? 'out' : ''}">
+  <div class="item-img">
+
+    ${p.images.length ? `
+      <div class="product-gallery">
+
+        <img
+          class="gallery-main"
+          loading="lazy"
+          src="${esc(p.images[0])}"
+          alt="${esc(p.name)}"
+        >
+
+        ${p.images.length > 1 ? `
+          <button class="gallery-arrow gallery-prev" type="button" aria-label="Previous photo">&#8249;</button>
+          <button class="gallery-arrow gallery-next" type="button" aria-label="Next photo">&#8250;</button>
+
+          <div class="gallery-thumbnails">
+            ${p.images.map((src, index) => `
+              <button
+                type="button"
+                class="gallery-thumb ${index === 0 ? 'active' : ''}"
+                data-src="${esc(src)}"
+                aria-label="View photo ${index + 1}"
+              >
+                <img src="${esc(src)}" alt="${esc(p.name)} photo ${index + 1}">
+              </button>
+            `).join('')}
+          </div>
+        ` : ''}
+
+      </div>
+    ` : info.icon}
+
+    <a class="badge ${out ? 'out' : 'in'}"
+       href="?stock=${out ? 'out' : 'in'}"
+       title="See all ${out ? 'out of stock' : 'in stock'} items">
+       ${out ? 'Out of stock' : 'In stock'}
+    </a>
+
+    ${p.condition ? `<span class="cond">${esc(p.condition)}</span>` : ''}
+
+  </div>
+
+  <div class="item-info">
+    <h3>${esc(p.name)}</h3>
+
+    ${p.price ? `<div class="price">${esc(p.price)}</div>` : ''}
+
+    ${p.qty !== null && !out
+      ? `<div class="qty ${p.qty <= 2 ? 'low' : ''}">
+          ${p.qty <= 2 ? 'Only ' + p.qty + ' left' : p.qty + ' available'}
+        </div>`
+      : ''}
+
+    ${p.description ? `<p>${esc(p.description)}</p>` : ''}
+
+    <div class="spacer"></div>
+
+    <a class="btn ${out ? 'ghost' : ''}" href="${wa(msg)}">
+      ${out ? 'Ask about restock' : 'Ask on WhatsApp'}
+    </a>
+  </div>
+</article>`;
+
+          
     }).join('');
   };
 
@@ -101,38 +175,137 @@ function loadCounts() {
 }
 
 // ---- Image hover + click-to-enlarge lightbox ----
+
+// ---- Product gallery + click-to-enlarge lightbox ----
 (function lightbox() {
+
   const box = document.createElement('div');
   box.className = 'lb hidden';
-  box.innerHTML = '<button class="lb-x" aria-label="Close">&times;</button><button class="lb-nav lb-prev" aria-label="Previous">&#8249;</button><figure><img alt=""><figcaption></figcaption></figure><button class="lb-nav lb-next" aria-label="Next">&#8250;</button>';
+
+  box.innerHTML = `
+    <button class="lb-x" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" aria-label="Previous">&#8249;</button>
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" aria-label="Next">&#8250;</button>
+  `;
+
   document.body.appendChild(box);
-  const img = box.querySelector('img'), cap = box.querySelector('figcaption');
-  let imgs = [], i = 0;
-  const show = (n) => {
-    i = (n + imgs.length) % imgs.length;
-    const el = imgs[i], card = el.closest('.item');
-    img.src = el.src; img.alt = el.alt;
-    cap.textContent = card.querySelector('h3').textContent + (card.querySelector('.price') ? ' · ' + card.querySelector('.price').textContent : '') + ' · ' + card.querySelector('.badge').textContent;
-    box.classList.toggle('single', imgs.length < 2);
-  };
-  const close = () => { box.classList.add('hidden'); document.body.style.overflow = ''; };
+
+  const img = box.querySelector('img');
+  const cap = box.querySelector('figcaption');
+
+  let imgs = [];
+  let i = 0;
+
+  // Update the main product image
+  function updateGallery(gallery, index) {
+    const main = gallery.querySelector('.gallery-main');
+    const thumbs = [...gallery.querySelectorAll('.gallery-thumb')];
+
+    if (!main || !thumbs.length) return;
+
+    index = (index + thumbs.length) % thumbs.length;
+
+    main.src = thumbs[index].dataset.src;
+
+    thumbs.forEach((thumb, n) => {
+      thumb.classList.toggle('active', n === index);
+    });
+  }
+
+  // Handle product thumbnails and gallery arrows
   document.addEventListener('click', (e) => {
-    if (e.target.closest('a.badge')) return;
-    const el = e.target.closest('.item-img img');
-    if (el) {
-      imgs = [...document.querySelectorAll('#grid .item-img img')];
-      show(imgs.indexOf(el)); box.classList.remove('hidden'); document.body.style.overflow = 'hidden'; return;
+
+    const thumb = e.target.closest('.gallery-thumb');
+
+    if (thumb) {
+      const gallery = thumb.closest('.product-gallery');
+      const thumbs = [...gallery.querySelectorAll('.gallery-thumb')];
+      updateGallery(gallery, thumbs.indexOf(thumb));
+      return;
     }
+
+    const arrow = e.target.closest('.gallery-arrow');
+
+    if (arrow) {
+      const gallery = arrow.closest('.product-gallery');
+      const thumbs = [...gallery.querySelectorAll('.gallery-thumb')];
+      const main = gallery.querySelector('.gallery-main');
+
+      const current = thumbs.findIndex(
+        t => t.dataset.src === main.src ||
+             new URL(t.dataset.src, location.href).href === main.src
+      );
+
+      const direction = arrow.classList.contains('gallery-next') ? 1 : -1;
+
+      updateGallery(gallery, current + direction);
+      return;
+    }
+
+    // Open enlarged product image
+    const mainImage = e.target.closest('.gallery-main');
+
+    if (mainImage) {
+      const gallery = mainImage.closest('.product-gallery');
+      const card = mainImage.closest('.item');
+
+      const thumbs = [...gallery.querySelectorAll('.gallery-thumb')];
+
+      imgs = thumbs.length
+        ? thumbs.map(t => t.dataset.src)
+        : [mainImage.src];
+
+      const current = imgs.findIndex(
+        src => new URL(src, location.href).href === mainImage.src
+      );
+
+      i = current >= 0 ? current : 0;
+
+      cap.textContent =
+        card.querySelector('h3').textContent +
+        (card.querySelector('.price')
+          ? ' · ' + card.querySelector('.price').textContent
+          : '') +
+        ' · ' + card.querySelector('.badge').textContent;
+
+      show(i);
+      box.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      return;
+    }
+
     if (e.target.closest('.lb-prev')) return show(i - 1);
     if (e.target.closest('.lb-next')) return show(i + 1);
-    if (e.target.closest('.lb-x') || e.target === box) close();
+
+    if (e.target.closest('.lb-x') || e.target === box) {
+      close();
+    }
   });
+
+  function show(n) {
+    i = (n + imgs.length) % imgs.length;
+    img.src = imgs[i];
+    img.alt = 'Product photo ' + (i + 1);
+    box.classList.toggle('single', imgs.length < 2);
+  }
+
+  function close() {
+    box.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
   document.addEventListener('keydown', (e) => {
     if (box.classList.contains('hidden')) return;
+
     if (e.key === 'Escape') close();
     if (e.key === 'ArrowLeft') show(i - 1);
     if (e.key === 'ArrowRight') show(i + 1);
   });
+
 })();
 
 // Email row in the Contact section (home page)
