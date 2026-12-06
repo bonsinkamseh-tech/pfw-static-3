@@ -12,13 +12,14 @@ window.PFW_INVENTORY = {
   office:  [
     { img: "images/office/black-office-chair.jpg", title: "Black office chair", price: "$45", note: "Good condition, adjustable height", qty: 6 },
     { img: "images/office/oak-desk.jpg", title: "Oak desk", price: "$120", note: "Sturdy desk with side drawer unit", qty: 0 },
-    { img: "images/office/filing-cabinet.jpg", title: "3-drawer filing cabinet", price: "$65", note: "Lockable metal cabinet", qty: 4 },
+    { img: "images/office/Plastic-folding-chair.jpg", title: "Plastic folding chair", price: "$15", note: "Material: Plastic and metal -Color: White", qty: 197 },
   ],
   living:  [
     { img: "images/living/grey-sofa.jpg", title: "Grey 3-seater sofa", price: "$250", note: "Comfortable, clean fabric", qty: 2 },
     { img: "images/living/coffee-table.jpg", title: "Wood coffee table", price: "$55", note: "Solid top, easy to match", qty: 0 },
     { img: "images/living/TV bench.jpg", title: "Tv Bench 90*26*45 cm", price: "$20", note: "Featuring a rectangular top, a lower shelf and a thick block legs.", qty: 2 },
-  ],
+   {img: "images/living/Dark-media-console-Fw.jpg", title: "Dark media console", price: "$59.99", note: "This media console has a black finished with dark wood cabinetdoors and silver legs. It features an open shelf for electronics and 2 side cabinets for storage. it measures 120 * 33.5 * 52.5CM", qty: 1 },
+],
   storage: [
     { img: "images/storage/bookcase.jpg", title: "5-shelf bookcase", price: "$75", note: "Plenty of room for books and decor", qty: 1 },
     { img: "images/storage/steel-shelf.jpg", title: "Steel garage shelf", price: "$60", note: "Heavy-duty, 4 levels", qty: 5 },
